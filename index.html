@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="https://i.postimg.cc/W310gZQz/transparent-logo-ico-2.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Tulipani | Luxury Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Montserrat (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#050505',
+                        'deep-black': '#0a0a0a',
+                        'card-bg': '#111111',
+                        white: '#ffffff',
+                        gold: '#D4AF37',
+                        'light-gray': '#F5F5F5',
+                        'dark-gray': '#121212',
+                        'modal-bg': '#1a1a1a'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'loadingBar': 'loading 2s ease-in-out forwards',
+                        'slowZoom': 'slowZoom 20s ease-out forwards',
+                    },
+                    keyframes: {
+                        loading: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animacije za sekcije */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Tranzicija za promjenu jezika */
+        .lang-fade {
+            transition: opacity 0.4s ease-in-out;
+        }
+        .lang-fade.hidden-text {
+            opacity: 0;
+        }
+
+        /* Sakrivanje scrollbara */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .text-shadow-lg {
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+        }
+        .text-shadow-md {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* Lightbox stilovi */
+        #lightbox {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+        }
+        #lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Onemogućavanje povlačenja elemenata */
+        .select-none {
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* LUKSUZNI BEDZ - ANIMACIJE I STILOVI */
+        @keyframes goldGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(212,175,55,0.2); border-color: rgba(212,175,55,0.3); }
+            50% { box-shadow: 0 0 16px rgba(212,175,55,0.6); border-color: rgba(212,175,55,0.8); }
+        }
+        .luxury-badge {
+            animation: goldGlow 3s ease-in-out infinite;
+            background: linear-gradient(135deg, rgba(15,15,15,0.95) 0%, rgba(5,5,5,0.98) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .shimmer-wrapper {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; border-radius: inherit;
+        }
+        .shimmer-line {
+            width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+            animation: shimmer 3.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-150%) skewX(-20deg); }
+            100% { transform: translateX(300%) skewX(-20deg); }
+        }
+        
+        .blend-logo {
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-black antialiased overflow-x-hidden transition-colors duration-500">
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 z-[999] bg-white flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="flex flex-col items-center mb-12">
+            <img src="https://i.postimg.cc/p5PjdqPx/logo.png" alt="Tulipani Logo" class="h-32 md:h-48 object-contain mb-8">
+            <h2 class="text-2xl md:text-3xl font-sans font-medium tracking-[0.5em] text-gold uppercase drop-shadow-md">I TULIPANI SRL</h2>
+        </div>
+        <div class="w-64 h-[2px] bg-gray-200 relative overflow-hidden rounded-full">
+            <div class="absolute top-0 left-0 h-full bg-gold animate-loadingBar rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)]"></div>
+        </div>
+    </div>
+
+    <!-- PAMETNA NAVIGACIJA (Fade on scroll - Light Theme) -->
+    <nav class="fixed w-full z-[90] bg-transparent border-b border-transparent py-6 text-white transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="flex items-center hover:opacity-80 transition-opacity group">
+                <img id="nav-logo" src="https://i.postimg.cc/p5PjdqPx/logo.png" alt="Tulipani Logo" class="h-14 md:h-16 object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-all">
+                <span class="ml-4 text-sm md:text-base font-sans font-medium tracking-[0.4em] uppercase transition-colors">I TULIPANI SRL</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#projects" class="text-xs uppercase tracking-[0.2em] hover:text-gold transition-colors font-medium lang-fade" data-i18n="nav-projects">PROGETTI</a>
+                <a href="#about" class="text-xs uppercase tracking-[0.2em] hover:text-gold transition-colors font-medium lang-fade" data-i18n="nav-about">CHI SIAMO</a>
+                <a href="#contact" class="text-xs uppercase tracking-[0.2em] hover:text-gold transition-colors font-medium lang-fade" data-i18n="nav-contact">CONTATTI</a>
+                
+                <div class="flex gap-4 text-xs uppercase tracking-[0.1em] font-bold ml-6 border-l border-current pl-8 opacity-80">
+                    <button onclick="changeLang('it')" id="lang-it" class="text-gold transition-colors">IT</button>
+                    <button onclick="changeLang('en')" id="lang-en" class="text-gray-400 hover:opacity-100 transition-opacity">EN</button>
+                    <button onclick="changeLang('fr')" id="lang-fr" class="text-gray-400 hover:opacity-100 transition-opacity">FR</button>
+                </div>
+            </div>
+
+            <button class="md:hidden focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 top-full shadow-2xl text-black">
+            <div class="px-6 py-8 flex flex-col gap-8 text-center">
+                <a href="#projects" class="text-sm uppercase tracking-[0.2em] hover:text-gold lang-fade" data-i18n="nav-projects" onclick="document.getElementById('mobile-menu').classList.add('hidden')">PROGETTI</a>
+                <a href="#about" class="text-sm uppercase tracking-[0.2em] hover:text-gold lang-fade" data-i18n="nav-about" onclick="document.getElementById('mobile-menu').classList.add('hidden')">CHI SIAMO</a>
+                <a href="#contact" class="text-sm uppercase tracking-[0.2em] hover:text-gold lang-fade" data-i18n="nav-contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')">CONTATTI</a>
+                <div class="flex justify-center gap-8 mt-4 pt-6 border-t border-gray-100">
+                    <button onclick="changeLang('it'); document.getElementById('mobile-menu').classList.add('hidden')" class="font-bold hover:text-gold">IT</button>
+                    <button onclick="changeLang('en'); document.getElementById('mobile-menu').classList.add('hidden')" class="font-bold text-gray-400 hover:text-gold">EN</button>
+                    <button onclick="changeLang('fr'); document.getElementById('mobile-menu').classList.add('hidden')" class="font-bold text-gray-400 hover:text-gold">FR</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SEKCIJA -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 w-full h-full bg-black">
+            <img src="https://i.postimg.cc/pX0stvwK/panorama-header.jpg" 
+                 alt="Luxury Tuscany Panorama" 
+                 class="absolute inset-0 w-full h-full object-cover opacity-80 animate-slowZoom" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/30 to-black/80"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mt-20 fade-in-section is-visible">
+            <h2 class="text-gold text-sm md:text-lg uppercase tracking-[0.5em] mb-8 font-sans font-medium text-shadow-md">I TULIPANI SRL</h2>
+            <h1 class="text-5xl md:text-6xl lg:text-7xl serif text-white mb-6 leading-tight tracking-wide text-shadow-lg lang-fade uppercase" data-i18n="hero-title">
+                RESIDENZE DI LUSSO <br><span class="italic text-gold lowercase text-6xl md:text-8xl">nel mondo</span>
+            </h1>
+            <p class="text-gray-300 text-xs md:text-sm uppercase tracking-[0.4em] mb-14 lang-fade text-shadow-md font-light" data-i18n="hero-subtitle">
+                ESCLUSIVITÀ E SOPHISTICAZIONE | COSTRUZIONE CHIAVI IN MANO
+            </p>
+            <div class="flex justify-center">
+                <a href="#projects" class="bg-gold text-black hover:bg-white hover:text-black transition-all duration-500 px-12 py-4 uppercase tracking-[0.2em] text-xs font-bold w-full sm:w-auto text-center shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] lang-fade" data-i18n="hero-btn-1">SCOPRI</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEKCIJA PROJEKATA -->
+    <section id="projects" class="py-32 bg-light-gray overflow-hidden relative">
+        <div class="max-w-[1600px] mx-auto px-6 relative z-10">
+            
+            <div class="text-center mb-16 fade-in-section relative z-[60]">
+                <h2 class="text-5xl md:text-6xl serif mb-8 text-black lang-fade" data-i18n="projects-title">I Nostri Capolavori</h2>
+                <div class="w-20 h-[1px] bg-gold mx-auto"></div>
+                
+                <div class="flex flex-wrap justify-center gap-6 md:gap-12 mt-16 mb-4 relative" id="project-filters">
+                    <button onclick="selectFilter('all', this)" class="filter-btn text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold transition-all focus:outline-none relative group">
+                        <span class="lang-fade" data-i18n="filter-all">TUTTI</span>
+                        <span class="tab-line absolute -bottom-3 left-0 w-full h-[2px] bg-gold scale-x-100 transition-transform origin-left"></span>
+                    </button>
+                    <button onclick="selectFilter('malta', this)" class="filter-btn text-gray-400 uppercase tracking-[0.2em] text-xs md:text-sm font-bold transition-all focus:outline-none relative group hover:text-black">
+                        <span class="lang-fade" data-i18n="filter-malta">MALTA</span>
+                        <span class="tab-line absolute -bottom-3 left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform origin-left group-hover:scale-x-50"></span>
+                    </button>
+                    <button onclick="selectFilter('france', this)" class="filter-btn text-gray-400 uppercase tracking-[0.2em] text-xs md:text-sm font-bold transition-all focus:outline-none relative group hover:text-black">
+                        <span class="lang-fade" data-i18n="filter-france">FRANCIA</span>
+                        <span class="tab-line absolute -bottom-3 left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform origin-left group-hover:scale-x-50"></span>
+                    </button>
+                    <button onclick="selectFilter('dubai', this)" class="filter-btn text-gray-400 uppercase tracking-[0.2em] text-xs md:text-sm font-bold transition-all focus:outline-none relative group hover:text-black">
+                        <span class="lang-fade" data-i18n="filter-dubai">DUBAI</span>
+                        <span class="tab-line absolute -bottom-3 left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform origin-left group-hover:scale-x-50"></span>
+                    </button>
+                    <button onclick="selectFilter('monaco', this)" class="filter-btn text-gray-400 uppercase tracking-[0.2em] text-xs md:text-sm font-bold transition-all focus:outline-none relative group hover:text-black">
+                        <span class="lang-fade" data-i18n="filter-monaco">MONACO</span>
+                        <span class="tab-line absolute -bottom-3 left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform origin-left group-hover:scale-x-50"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative z-10">
+                <button onclick="scrollProjects(-1)" class="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 z-20 bg-white/95 backdrop-blur border border-gray-200 text-black p-3 md:p-4 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.1)] hover:bg-black hover:text-gold hover:border-black transition-all duration-300 flex items-center justify-center focus:outline-none">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <div id="project-slider" class="flex overflow-x-auto gap-8 md:gap-10 pb-20 pt-8 snap-x snap-mandatory no-scrollbar cursor-grab scroll-smooth select-none px-4 md:px-0">
+                    
+                    <!-- Projekt 1: Malta -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="malta" onclick="openModalSafe('malta1')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/3RC791tq/malta-kuca.png" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Malta Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">01</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-malta-loc">SLIEMA, MALTA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-malta-title">Mediterranean Haven</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 2: Malta (Mellieħa) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="malta" onclick="openModalSafe('malta2')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/JzGpfGxK/malta-kuca-2.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Mellieħa Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">02</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-malta2-loc">MELLIEĦA, MALTA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-malta2-title">Mellieħa Bay Retreat</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 3: Malta Nuova (Valletta) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="malta" onclick="openModalSafe('malta3')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/nrZtcvr1/treca-kuca-malta.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Valletta Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">03</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-malta3-loc">VALLETTA, MALTA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-malta3-title">Valletta Crown Villa</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 4: Malta (Balluta Bay) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="malta" onclick="openModalSafe('malta4')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/3wYGQqFQ/cetvrta-kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Balluta Bay Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">04</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-malta4-loc">COSTA DI SLIEMA, MALTA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-malta4-title">Balluta Bay Mansion</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 5: Malta (St. Julian's) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="malta" onclick="openModalSafe('malta5')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/k51SyCZr/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="St. Julian's Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">05</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-malta5-loc">ST. JULIAN'S, MALTA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-malta5-title">St. Julian's Oasis</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- FRANCUSKA PROJEKTI -->
+                    <!-- Projekt 6: Francuska -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="france" onclick="openModalSafe('france1')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/Pq4wXRwX/francuska-kuca.png" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="France Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">06</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-france-loc">CÔTE D'AZUR, FRANCIA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-france-title">Riviera Château</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt: Francuska 2 -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="france" onclick="openModalSafe('france2')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/tCPn1wHv/kuca-francuska-2.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="France Villa 2">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">07</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-france2-loc">SAINT-TROPEZ, FRANCIA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-france2-title">Villa Tropézienne</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt: Francuska 3 -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="france" onclick="openModalSafe('france3')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/W3Fg54Qs/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="France Villa 3">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">08</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-france3-loc">PROVENZA, FRANCIA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-france3-title">Provencal Serenity</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt: Francuska 4 -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="france" onclick="openModalSafe('france4')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/3NgTCg1h/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Cap d'Antibes Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">09</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-france4-loc">CAP D'ANTIBES, FRANCIA</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-france4-title">Tenuta Cap d'Antibes</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt: Francuska 5 -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="france" onclick="openModalSafe('france5')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/j2v8b2S0/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Cannes Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">10</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-france5-loc">LA CALIFORNIE, CANNES</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-france5-title">Villa Lumière</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- DUBAI PROJEKTI -->
+                    <!-- Projekt 11: Dubai -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="dubai" onclick="openModalSafe('dubai1')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/Jn0JwpFP/dubai-kuca.png" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Dubai Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">11</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-dubai-loc">PALM JUMEIRAH, DUBAI</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-dubai-title">Emirates Crown</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 12: Dubai 2 (Dubai Hills) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="dubai" onclick="openModalSafe('dubai2')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/j2zmfM5r/Dubai-kuca-2.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Dubai Hills Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">12</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-dubai2-loc">DUBAI HILLS ESTATE, DUBAI</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-dubai2-title">Desert Oasis Villa</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 13: Dubai 3 (Jumeirah Bay) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="dubai" onclick="openModalSafe('dubai3')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/cHcf8YS2/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Jumeirah Bay Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">13</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-dubai3-loc">JUMEIRAH BAY ISLAND, DUBAI</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-dubai3-title">Jumeirah Bay Sanctuary</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 14: Dubai 4 (Bluewaters) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="dubai" onclick="openModalSafe('dubai4')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/jjMsw-d1C/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Bluewaters Villa">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">14</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-dubai4-loc">BLUEWATERS ISLAND, DUBAI</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-dubai4-title">Bluewaters Oceanfront</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 15: Dubai 5 (Emirates Hills) -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm" data-category="dubai" onclick="openModalSafe('dubai5')">
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/SRTTCHh7/kuca.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Emirates Hills Mansion">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gray-100 relative bg-white">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">15</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.2em] font-bold lang-fade" data-i18n="proj-dubai5-loc">EMIRATES HILLS, DUBAI</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-dubai5-title">Emirates Hills Mansion</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 16: Monaco -->
+                    <div class="project-card flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0 group overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 rounded-sm relative ring-1 ring-gold/40 z-20" data-category="monaco" onclick="openModalSafe('monaco1')">
+                        
+                        <!-- LUKSUZNI REDIZAJNIRANI BEDŽ -->
+                        <div class="absolute top-5 right-5 z-20 luxury-badge border border-gold/40 text-gold text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-sm flex items-center gap-2 overflow-hidden shadow-lg">
+                            <div class="shimmer-wrapper"><div class="shimmer-line"></div></div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="relative z-10"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                            <span class="relative z-10 lang-fade mt-[1px]" data-i18n="badge-partner">PARTNER STRATEGICO</span>
+                        </div>
+
+                        <div class="overflow-hidden h-[400px] relative">
+                            <img src="https://i.postimg.cc/CMSw-HgLg/Mareterra-Monaco-Real-Estate-Facade-scaled.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Monaco Real Estate">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-gold/10 transition-colors duration-700"></div>
+                        </div>
+                        <div class="p-8 text-center border-t border-gold/30 bg-gradient-to-b from-gold/5 to-transparent relative">
+                            <span class="block text-gray-200 font-serif text-5xl mb-3 font-light select-none">16</span>
+                            <span class="text-gold text-[10px] uppercase tracking-[0.3em] font-bold lang-fade" data-i18n="proj-monaco-loc">MARETERRA, MONACO</span>
+                            <h4 class="text-2xl serif mt-4 mb-6 text-black group-hover:text-gold transition-colors lang-fade" data-i18n="proj-monaco-title">La Costa Properties</h4>
+                            <span class="text-black text-[10px] uppercase tracking-[0.2em] border-b border-black pb-1 group-hover:border-gold group-hover:text-gold transition-colors lang-fade" data-i18n="view-details">SCOPRI IL PROGETTO</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button onclick="scrollProjects(1)" class="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 z-20 bg-white/95 backdrop-blur border border-gray-200 text-black p-3 md:p-4 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.1)] hover:bg-black hover:text-gold hover:border-black transition-all duration-300 flex items-center justify-center focus:outline-none">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+
+            </div>
+            <div class="flex justify-center mt-6 md:hidden">
+                <div class="flex items-center gap-3 text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    <span class="lang-fade" data-i18n="swipe-explore">Scorri per esplorare</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIM SEKCIJA -->
+    <section id="about" class="py-32 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-24 fade-in-section">
+                <span class="text-gold uppercase tracking-[0.4em] text-xs md:text-sm font-bold mb-6 block lang-fade" data-i18n="about-tag">ECCELLENZA ITALIANA</span>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl serif text-black lang-fade" data-i18n="team-title">Il Nostro Management</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="text-center p-14 bg-white border border-gray-100 hover:border-gold transition-colors duration-500 fade-in-section rounded-sm shadow-sm hover:shadow-xl">
+                    <h4 class="text-3xl serif text-black">Brizzolari Ricardo</h4>
+                    <p class="text-gray-400 uppercase tracking-[0.2em] text-[10px] mt-4 font-bold lang-fade" data-i18n="team-ceo">CEO & FOUNDER</p>
+                    <div class="w-8 h-[1px] bg-gold mx-auto my-10"></div>
+                    <p class="text-gray-500 text-sm md:text-base leading-loose font-light lang-fade" data-i18n="ceo-bio">Leader visionario con ove 20 anni di esperienza nel settore delle costruzioni di lusso internazionali. Dedicato all'innovazione e alla perfezione estetica.</p>
+                </div>
+                <div class="text-center p-14 bg-white border border-gray-100 hover:border-gold transition-colors duration-500 fade-in-section rounded-sm shadow-sm hover:shadow-xl delay-100">
+                    <h4 class="text-3xl serif text-black">Marco Rossi</h4>
+                    <p class="text-gray-400 uppercase tracking-[0.2em] text-[10px] mt-4 font-bold lang-fade" data-i18n="team-pm">PROJECT MANAGER</p>
+                    <div class="w-8 h-[1px] bg-gold mx-auto my-10"></div>
+                    <p class="text-gray-500 text-sm md:text-base leading-loose font-light lang-fade" data-i18n="pm-bio">Esperto in sviluppi internazionali e coordinamento di cantieri complessi. Garantisce che ogni progetto sia consegnato ai massimi standard.</p>
+                </div>
+                <div class="text-center p-14 bg-white border border-gray-100 hover:border-gold transition-colors duration-500 fade-in-section rounded-sm shadow-sm hover:shadow-xl delay-200">
+                    <h4 class="text-3xl serif text-black">Alice Rossi</h4>
+                    <p class="text-gray-400 uppercase tracking-[0.2em] text-[10px] mt-4 font-bold lang-fade" data-i18n="team-om">OPERATIONS MANAGER</p>
+                    <div class="w-8 h-[1px] bg-gold mx-auto my-10"></div>
+                    <p class="text-gray-500 text-sm md:text-base leading-loose font-light lang-fade" data-i18n="om-bio">Esperta in relazioni con i clienti e nell'efficienza operativa. Si prende cura di ogni dettaglio per rendere l'esperienza "chiavi in mano" impeccabile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT SEKCIJA -->
+    <section id="contact" class="pt-24 md:pt-32 bg-dark-gray text-white border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-16 fade-in-section">
+            <h2 class="text-5xl md:text-6xl lg:text-7xl serif mb-8 lang-fade" data-i18n="contact-title">Contattaci</h2>
+            <div class="w-20 h-[1px] bg-gold mx-auto mb-16"></div>
+            
+            <div class="flex flex-col items-center gap-5 uppercase tracking-[0.2em] font-light mb-20">
+                <img src="https://upload.wikimedia.org/wikipedia/en/0/03/Flag_of_Italy.svg" alt="Italy Flag" class="w-10 h-7 object-cover rounded-sm shadow-md mb-4">
+                <p class="font-serif text-2xl md:text-3xl lang-fade" data-i18n="contact-city">Milano, Italia</p>
+                <p class="text-gold text-[10px] md:text-xs font-bold lang-fade" data-i18n="contact-hq">SEDE CENTRALE</p>
+                <p class="text-gray-400 text-sm md:text-base mt-2 lang-fade" data-i18n="contact-address">Viale Abruzzi 94, 20131 Milano</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12 text-sm md:text-base uppercase tracking-widest font-light border-t border-white/10 pt-12">
+                <div class="flex items-center gap-4 hover:text-gold transition-colors cursor-pointer">
+                    <span class="text-gold text-2xl">📞</span>
+                    <p>+39 02 00 70 11 02</p>
+                </div>
+                <div class="flex items-center gap-4 hover:text-gold transition-colors cursor-pointer">
+                    <span class="text-gold text-2xl">✉️</span>
+                    <p>info@itulipani-srl.it</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="w-full h-[350px] md:h-[600px] mt-12 bg-black fade-in-section">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.1234!2d9.215!3d45.479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c6cf00000000%3A0x0!2sViale%20Abruzzi%2094%2C%2020131%20Milano!5e0!3m2!1sit!2sit!4v1620000000000!5m2!1sit!2sit" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                class="opacity-90 hover:opacity-100 transition-opacity duration-1000">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- BANKOVNI PARTNERI -->
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] font-bold text-gray-400 mb-16 lang-fade" data-i18n="partners-label">BANKING PARTNERS</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20">
+                <a href="https://www.intesasanpaolo.com/" target="_blank" class="flex items-center hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.postimg.cc/tRmkgxts/intesa-sanpaolo-vector-logo.png" alt="Intesa Sanpaolo" class="h-12 md:h-20 object-contain">
+                </a>
+                <a href="https://www.unicredit.it/" target="_blank" class="flex items-center hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.postimg.cc/Tw1m8tsW-/unicredit-bank-vector-logo.png" alt="UniCredit" class="h-16 md:h-28 object-contain">
+                </a>
+                <a href="https://www.ubs.com/" target="_blank" class="flex items-center hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.postimg.cc/Xvf3jWRp/ubs-logo.png" alt="UBS" class="h-8 md:h-14 object-contain blend-logo">
+                </a>
+                <a href="https://www.hsbc.com/" target="_blank" class="flex items-center hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.postimg.cc/qMhL6vjK/hsbc-logo-vector.png" alt="HSBC" class="h-12 md:h-20 object-contain">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] text-white py-24 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16">
+            <div class="col-span-1 md:col-span-2 pr-0 md:pr-16">
+                <div class="flex items-center mb-10 group cursor-pointer">
+                    <img src="https://i.postimg.cc/p5PjdqPx/logo.png" alt="Tulipani Logo" class="h-16 md:h-20 object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity">
+                    <span class="ml-5 text-xl md:text-2xl font-sans font-medium tracking-[0.4em] text-white uppercase group-hover:text-gold transition-colors">I TULIPANI SRL</span>
+                </div>
+                <p class="text-gray-400 mb-8 font-light text-sm md:text-base leading-relaxed lang-fade max-w-2xl" data-i18n="footer-desc">
+                    Trasformiamo i sogni immobiliari in realtà architettoniche. Siamo leader internazionali nella costruzione e nello sviluppo di residenze di lusso "chiavi in mano". La nostra missione è unire l'eleganza senza tempo, l'innovazione sostenibile e i materiali di altissima qualità per creare capolavori abitativi in tutto il mondo.
+                </p>
+            </div>
+            <div class="pt-2">
+                <h4 class="font-bold mb-10 uppercase tracking-[0.3em] text-gold text-xs lang-fade" data-i18n="footer-menu">MENU</h4>
+                <ul class="space-y-6 text-gray-400 text-xs md:text-sm uppercase tracking-[0.2em] font-medium">
+                    <li><a href="#home" class="hover:text-white hover:translate-x-2 inline-block transition-all lang-fade" data-i18n="nav-home">HOME</a></li>
+                    <li><a href="#projects" class="hover:text-white hover:translate-x-2 inline-block transition-all lang-fade" data-i18n="nav-projects">PROGETTI</a></li>
+                    <li><a href="#about" class="hover:text-white hover:translate-x-2 inline-block transition-all lang-fade" data-i18n="nav-about">CHI SIAMO</a></li>
+                    <li><a href="#contact" class="hover:text-white hover:translate-x-2 inline-block transition-all lang-fade" data-i18n="nav-contact">CONTATTI</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-24 pt-10 border-t border-white/5 text-center text-gray-600 text-[10px] md:text-xs uppercase tracking-[0.3em] flex flex-col items-center">
+            <p class="lang-fade mb-2" data-i18n="footer-copyright">© 2026 I Tulipani SRL. All rights reserved.</p>
+            <h6 style="font-size: 8px;" class="tracking-[0.4em] lang-fade" data-i18n="footer-designed">Designed by Lemmi</h6>
+        </div>
+    </footer>
+
+    <!-- MODALNI PROZOR ZA PROJEKT -->
+    <div id="projectModal" class="fixed inset-0 z-[100] bg-[rgba(5,5,5,0.95)] backdrop-blur-xl overflow-y-auto hidden opacity-0 transition-opacity duration-700">
+        <div class="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-[110] bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none pb-12">
+            <div class="text-white flex items-center gap-4 pointer-events-auto pl-2 md:pl-6">
+                <span class="text-gold uppercase tracking-[0.4em] text-[10px] md:text-xs font-bold lang-fade" id="modalNavLoc">Location</span>
+            </div>
+            <button onclick="closeModal()" class="pointer-events-auto flex items-center justify-center text-white hover:text-gold transition-transform hover:rotate-90 duration-500 pr-2 md:pr-6">
+                <div class="p-3 border border-white/10 rounded-full bg-[#111]/80 backdrop-blur-md shadow-2xl">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </div>
+            </button>
+        </div>
+        
+        <div class="max-w-[1600px] mx-auto min-h-screen flex flex-col justify-start px-4 md:px-12 pt-32 pb-12">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-24 items-start mb-16 md:mb-24">
+                <!-- Glavna slika -->
+                <div class="lg:col-span-7 relative h-[45vh] md:h-[65vh] rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] lg:sticky lg:top-32 group border border-white/5">
+                    <img id="modalHero" src="" onclick="openLightbox(this.src)" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105 cursor-zoom-in select-none" alt="Hero Project Image">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+
+                <div class="lg:col-span-5 text-white pt-4">
+                    <!-- Elegantniji Bedž per partnerstvo -->
+                    <div id="modalPartnerBadge" class="hidden items-center gap-4 bg-gradient-to-r from-gold/10 to-transparent border-l-[3px] border-gold px-5 py-3 mb-10 w-max shadow-lg">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-gold animate-pulse"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                        <span class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-gold lang-fade mt-[1px]" data-i18n="badge-partner">PARTNER STRATEGICO</span>
+                    </div>
+
+                    <h2 id="modalTitle" class="text-5xl md:text-6xl lg:text-7xl serif mb-8 leading-tight text-white lang-fade">Project Title</h2>
+                    <p id="modalDesc" class="text-gray-300 font-light leading-relaxed text-sm md:text-base lg:text-lg mb-12 lang-fade">Descrizione...</p>
+                    
+                    <div class="bg-[#111] p-6 md:p-8 rounded-sm border border-white/5 shadow-xl">
+                        <span class="text-gold text-[10px] md:text-xs uppercase tracking-[0.3em] block mb-6 font-bold lang-fade" data-i18n="modal-plan">PLANIMETRIA DEL PROGETTO</span>
+                        <img id="modalSketch" src="" onclick="openLightbox(this.src)" class="w-full h-auto rounded-sm object-cover opacity-70 hover:opacity-100 transition-opacity cursor-zoom-in select-none filter contrast-125" alt="Architectural Plan">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 md:mt-16 border-t border-white/10 pt-12 md:pt-20">
+                <div class="mb-10 flex items-center justify-between">
+                    <h3 class="text-4xl md:text-5xl serif text-white lang-fade" data-i18n="modal-gallery">ESPLORA GLI AMBIENTI</h3>
+                </div>
+                <div class="relative">
+                    <button onclick="scrollModalRooms(-1)" class="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 z-20 bg-[#111]/90 backdrop-blur border border-white/10 text-white p-3 md:p-4 rounded-full shadow-2xl hover:bg-gold hover:text-black hover:border-gold transition-all duration-300 flex items-center justify-center focus:outline-none">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    
+                    <div class="flex overflow-x-auto gap-6 md:gap-10 pb-12 snap-x snap-mandatory no-scrollbar scroll-smooth cursor-grab select-none px-4 md:px-0" id="modalRoomsSlider">
+                    </div>
+                    
+                    <button onclick="scrollModalRooms(1)" class="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 z-20 bg-[#111]/90 backdrop-blur border border-white/10 text-white p-3 md:p-4 rounded-full shadow-2xl hover:bg-gold hover:text-black hover:border-gold transition-all duration-300 flex items-center justify-center focus:outline-none">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[200] bg-[#050505]/98 flex items-center justify-center p-4 md:p-10 cursor-zoom-out" onclick="closeLightbox()">
+        <button class="absolute top-8 right-8 text-white hover:text-gold transition-transform hover:rotate-90 duration-300 z-[210]">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <img id="lightboxImage" src="" class="max-w-full max-h-full object-contain shadow-[0_0_50px_rgba(0,0,0,0.8)] transition-all duration-500 scale-95 cursor-zoom-out" onclick="closeLightbox()">
+    </div>
+
+    <script>
+        const i18n = {
+            it: {
+                'nav-home': 'HOME', 'nav-projects': 'PROGETTI', 'nav-about': 'CHI SIAMO', 'nav-contact': 'CONTATTI',
+                'hero-title': 'RESIDENZE DI LUSSO <br><span class="italic text-gold lowercase text-6xl md:text-8xl">nel mondo</span>',
+                'hero-subtitle': 'ESCLUSIVITÀ E SOPHISTICAZIONE | COSTRUZIONE CHIAVI IN MANO',
+                'hero-btn-1': 'SCOPRI', 'about-tag': 'ECCELLENZA ITALIANA', 'team-title': 'Il Nostro Management',
+                'team-ceo': 'CEO & FOUNDER', 'team-pm': 'PROJECT MANAGER', 'team-om': 'OPERATIONS MANAGER',
+                'ceo-bio': 'Leader visionario con oltre 20 anni di esperienza nel settore delle costruzioni di lusso internazionali. Dedicato all\'innovazione e alla perfezione estetica.',
+                'pm-bio': 'Esperto in sviluppi internazionali e coordinamento di cantieri complessi. Garantisce che ogni progetto sia consegnato ai massimi standard.',
+                'om-bio': 'Esperta in relazioni con i clienti e nell\'efficienza operativa. Si prende cura di ogni dettaglio per rendere l\'esperienza "chiavi in mano" impeccabile.',
+                'projects-title': 'I Nostri Capolavori', 'filter-all': 'TUTTI', 'filter-malta': 'MALTA', 'filter-dubai': 'DUBAI', 'filter-france': 'FRANCIA', 'filter-monaco': 'MONACO',
+                'view-details': 'SCOPRI IL PROGETTO', 'contact-title': 'Contattaci', 'contact-hq': 'SEDE CENTRALE',
+                'contact-city': 'Milano, Italia', 'contact-address': 'Viale Abruzzi 94, 20131 Milano',
+                'footer-desc': 'Trasformiamo i sogni immobiliari in realtà architettoniche. Siamo leader internazionali nella costruzione e nello sviluppo di residenze di lusso "chiavi in mano". La nostra missione è unire l\'eleganza senza tempo, l\'innovazione sostenibile e i materiali di altissima qualità per creare capolavori abitativi in tutto il mondo.',
+                'partners-label': 'BANKING PARTNERS', 'footer-copyright': '© 2026 I Tulipani SRL. Tutti i diritti riservati.',
+                'swipe-explore': 'Scorri per esplorare',
+                'badge-partner': 'PARTNER STRATEGICO',
+                'footer-menu': 'MENU', 'footer-designed': 'Designed by Lemmi',
+                
+                // Malta
+                'proj-malta-loc': 'SLIEMA, MALTA', 'proj-malta-title': 'Mediterranean Haven',
+                'proj-malta-desc': 'Questo splendido attico offre un perfetto connubio tra lusso moderno e design arioso.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzato da finiture minimaliste e vetrate a tutta altezza che massimizzano la luce naturale, offrendo viste panoramiche sullo skyline di Sliema.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Spazi aperti e luminosi includono una master suite con bagno in marmo e una zona living ideale per il relax e l\'intrattenimento.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Una terrazza avvolgente perfetta per godersi il clima mediterraneo in assoluta privacy.',
+                // Malta 2
+                'proj-malta2-loc': 'MELLIEĦA, MALTA', 'proj-malta2-title': 'Mellieħa Bay Retreat',
+                'proj-malta2-desc': 'Una magnifica villa situata a Mellieħa, progettata per offrire il massimo comfort e una vista mozzafiato sul mare e sulla baia.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Questa residenza esclusiva è caratterizzata da ampie vetrate che inondano gli spazi di luce naturale, creando una continuità visiva tra gli interni raffinati e il paesaggio circostante. I materiali di pregio e le finiture di lusso definiscono ogni ambiente.<br><br><strong class="text-white">Comfort e Spazi</strong><br>La villa offre ampie zone living perfette per l\'intrattenimento, camere da letto matrimoniali con bagni en-suite e cabine armadio, oltre a una cucina moderna completamente attrezzata con elettrodomestici di ultima generazione.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>All\'esterno, i residenti possono godere di una spaziosa terrazza panoramica, ideale per cene all\'aperto, e di una splendida piscina privata che si affaccia direttamente sul Mar Mediterraneo.',
+                // Malta 3
+                'proj-malta3-loc': 'VALLETTA, MALTA', 'proj-malta3-title': 'Valletta Crown Villa',
+                'proj-malta3-desc': 'Una straordinaria villa contemporanea situata a Valletta, dove la storia incontra il lusso moderno.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzata da un\'architettura all\'avanguardia con lines pulite e spazi aperti che incorniciano viste spettacolari. Gli interni sono impreziositi da materiali nobili e finiture su misura.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Offre una zona living a doppia altezza, camere padronali di lusso con cabine armadio e bagni in marmo, oltre a una cucina di design completamente attrezzata.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>I residenti possono usufruire di una splendida piscina privata a sfioro e un ampio patio coperto perfetto per rilassarsi o intrattenere ospiti durante tutto l\'anno.',
+                // Malta 4
+                'proj-malta4-loc': 'COSTA DI SLIEMA, MALTA', 'proj-malta4-title': 'Balluta Bay Mansion',
+                'proj-malta4-desc': 'Situata sulla costa vicino a Sliema, questa magnifica residenza offre viste ininterrotte sulla storica Valletta e sulla pittoresca e turchese baia di Balluta.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Un capolavoro di design contemporaneo koji massimizza la luce naturale attraverso enormi vetrate, fondendo gli spazi interni con il blu del Mediterraneo.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Ospita zone living ultra-moderne, una cucina di design, suite spaziose con bagni in marmo e un\'esclusiva area fitness privata.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Le ampie terrazze a cascata sono progettate per godere dei tramonti mozzafiato e dell\'aria marina, creando un\'oasi di pace assoluta.',
+                // Malta 5
+                'proj-malta5-loc': 'ST. JULIAN\'S, MALTA', 'proj-malta5-title': 'St. Julian\'s Oasis',
+                'proj-malta5-desc': 'Una magnifica residenza nel cuore pulsante di St. Julian\'s, che offre un\'oasi di tranquillità a pochi passi dalla vivace costa.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzata da un\'architettura moderna con influenze mediterranee, ampie vetrate e finiture di lusso koji creano un\'atmosfera calda e accogliente.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Spazi aperti e luminosi includono una cucina gourmet, un elegante soggiorno e suite private pensate per il massimo relax.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Un rigoglioso giardino privato con piscina, ideale per godersi le calde serate maltesi in totale privacy.',
+                // Francuska
+                'proj-france-loc': "CÔTE D'AZUR, FRANCIA", 'proj-france-title': 'Riviera Château',
+                'proj-france-desc': 'Una maestosa villa situata nell\'esclusiva Costa Azzurra, koji combina il fascino classico francese con il comfort contemporaneo.<br><br><strong class="text-white">Design ed Eleganza</strong><br>L\'architettura elegante incontra interni su misura, con soffitti alti, pavimenti in rovere e dettagli in marmo pregiato.<br><br><strong class="text-white">Comfort e Spazi</strong><br>La proprietà vanta ampi saloni di rappresentanza, suite padronali lussuose e una cucina gourmet attrezzata con i migliori elettrodomestici.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Immersa in lussureggianti giardini privati, la villa offre una spettacolare piscina a sfioro e terrazze con vista ininterrotta sul mare.',
+                // Francuska 2
+                'proj-france2-loc': 'SAINT-TROPEZ, FRANCIA', 'proj-france2-title': 'Villa Tropézienne',
+                'proj-france2-desc': 'Simbolo globale di lusso ed esclusività, questa villa a Saint-Tropez cattura l\'essenza della Costa Azzurra attraverso un design audace e materiali naturali.<br><br><strong class="text-white">Eleganza Mediterranea</strong><br>Le ampie vetrate aprono gli spazi verso il mare, mentre gli interni riflettono un lusso senza tempo fatto di marmi e legni pregiati.<br><br><strong class="text-white">Spazi e Comfort</strong><br>Include suite reali, una cucina gourmet ad alte prestazioni e aree living progettate per accogliere eventi di prestigio.',
+                // Francuska 3
+                'proj-france3-loc': 'PROVENZA, FRANCIA', 'proj-france3-title': 'Provencal Serenity',
+                'proj-france3-desc': 'Immersa nel fascino della Provenza, questa residenza è un tributo alla serenità e alla raffinatezza rurale in chiave moderna.<br><br><strong class="text-white">Architettura</strong><br>Pietra naturale e ampie aperture verso i campi di lavanda circostanti definiscono l\'anima di questo progetto esclusivo.<br><br><strong class="text-white">Stile</strong><br>Interni minimalisti ma caldi, dove la luce gioca un ruolo fondamentale nella creazione di atmosfere rilassanti.',
+                // Francuska 4
+                'proj-france4-loc': 'CAP D\'ANTIBES, FRANCIA', 'proj-france4-title': 'Tenuta Cap d\'Antibes',
+                'proj-france4-desc': 'Un rifugio ultra-moderno incastonato sulle esclusive scogliere di Cap d\'Antibes, dove il design d\'avanguardia si fonde perfettamente con il paesaggio marino.<br><br><strong class="text-white">Architettura e Design</strong><br>Caratterizzata da linee geometriche audaci, la villa utilizza vetro, acciaio e pietra locale per creare una structure che domina il promontorio offrendo privacy totale.<br><br><strong class="text-white">Spazi e Comfort</strong><br>Gli interni spaziosi vantano un design minimalista, con una master suite panoramica, cucina open-space di ultima generazione e un bagno padronale progettato come una vera e propria spa privata.',
+                // Francuska 5
+                'proj-france5-loc': 'LA CALIFORNIE, CANNES', 'proj-france5-title': 'Villa Lumière',
+                'proj-france5-desc': 'Una magnifica villa contemporanea situata sulle colline della rinomata "La Californie" a Cannes.<br><br><strong class="text-white">Design e Stile</strong><br>Caratterizzata da un\'estetica moderna con tocchi mediterranei, ampie vetrate scorrevoli e un design fluido che collega interni luminosi ed esterni panoramici.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Offre zone living a pianta aperta, una lussuosa cucina attrezzata, master suite con viste mozzafiato sulla baia di Cannes e bagni rivestiti con materiali pregiati.',
+                
+                // Dubai
+                'proj-dubai-loc': 'PALM JUMEIRAH, DUBAI', 'proj-dubai-title': 'Emirates Crown',
+                'proj-dubai-desc': 'Lusso futuristico e design audace si fondono in questa straordinaria residenza situata nell\'iconica Palm Jumeirah.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Un capolavoro architettonico caratterizzato da linee contemporanee, finiture in oro e materiali di ultima generazione, pensato per uno stile di vita cosmopolita.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Interni domotizzati, ampie zone living con vetrate a 360 gradi e camere da letto spettacolari koji ridefiniscono il concetto di lusso urbano.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Piscine private sospese e terrazze panoramiche offrono viste mozzafiato sullo skyline di Dubai e sul Golfo Persico.',
+                // Dubai 2
+                'proj-dubai2-loc': 'DUBAI HILLS ESTATE, DUBAI', 'proj-dubai2-title': 'Desert Oasis Villa',
+                'proj-dubai2-desc': 'Una magnifica villa immersa nel verde esclusivo di Dubai Hills, koji unisce la serenità della natura al lusso urbano.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzata da un\'architettura ultra-moderna con dettagli in pietra naturale e ampie vetrate koji offrono una vista ininterrotta sul campo da golf privato.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Gli interni presentano zone living a pianta aperta, una cucina di design all\'avanguardia, suite matrimoniali sfarzose e bagni ispirati a spa di lusso.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>All\'esterno, una splendida piscina privata si fonde con il paesaggio desertico circostante, creando il rifugio perfetto per il relax.',
+                // Dubai 3
+                'proj-dubai3-loc': 'JUMEIRAH BAY ISLAND, DUBAI', 'proj-dubai3-title': 'Jumeirah Bay Sanctuary',
+                'proj-dubai3-desc': 'Una spettacolare residenza situata sull\'esclusiva Jumeirah Bay Island, progettata per offrire un livello di lusso e privacy senza pari.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzata da un design architettonico all\'avanguardia con finiture personalizzate, materiali pregiati e pareti in vetro koji massimizzano la luce e le viste mozzafiato sul mare e sullo skyline di Dubai.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Dispone di sontuose zone giorno a doppia altezza, suite padronali con viste panoramiche e una cucina professionale dotata di elettrodomestici di altissima gamma.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Un\'incredibile area lounge all\'aperto con piscina a sfioro koji si affaccia direttamente sulle acque cristalline, offrendo un\'esperienza di resort privato di altissimo livello.',
+                // Dubai 4
+                'proj-dubai4-loc': 'BLUEWATERS ISLAND, DUBAI', 'proj-dubai4-title': 'Bluewaters Oceanfront',
+                'proj-dubai4-desc': 'Un capolavoro architettonico situato sull\'esclusiva Bluewaters Island, con vista mozzafiato sull\'oceano e sulla ruota panoramica Ain Dubai.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Caratterizzata da un design contemporaneo fluido, con ampie vetrate scorrevoli koji uniscono senza soluzione di continuità gli spazi interni con il paesaggio marino.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Offre spazi abitativi inondati di luce naturale, una cucina su misura per chef, bagni rivestiti in marmo di Carrara e master suite con viste panoramiche.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Ampie terrazze affacciate sull\'acqua, complete di aree lounge ombreggiate e una piscina privata perfetta per rilassarsi al tramonto.',
+                // Dubai 5
+                'proj-dubai5-loc': 'EMIRATES HILLS, DUBAI', 'proj-dubai5-title': 'Emirates Hills Mansion',
+                'proj-dubai5-desc': 'Situata nel quartiere più prestigioso di Dubai, noto come la "Beverly Hills" del Medio Oriente, questa villa regale offre il massimo del lusso e della privacy.<br><br><strong class="text-white">Design ed Eleganza</strong><br>Un mix perfetto di architettura classica e comfort moderno, con dettagli opulenti come lampadari in cristallo, pavimenti in marmo pregiato e finiture in legno massello.<br><br><strong class="text-white">Comfort e Spazi</strong><br>Dotata di ampi saloni per ricevimenti, una cucina professionale, camere padronali maestose con cabine armadio dedicate e bagni ispirati alle spa di lusso.<br><br><strong class="text-white">Esterni Esclusivi</strong><br>Immersa in lussureggianti giardini privati, la proprietà vanta una grandiosa piscina centrale e padiglioni all\'aperto ideali per l\'intrattenimento di alto livello.',
+                
+                // Monako
+                'proj-monaco-loc': 'MARETERRA, MONACO', 'proj-monaco-title': 'La Costa Properties',
+                'proj-monaco-desc': '<strong class="text-white text-lg font-serif">Le Renzo – Capolavoro di architettura nel cuore di Mareterra</strong><br><br>Il progetto Le Renzo rappresenta l\'apice della vita di lusso nel nuovo quartiere ecologico di Mareterra a Monaco. Siamo orgogliosi di sottolineare koji I Tulipani SRL, come partner strategico nella costruzione, ha partecipato direttamente alla realizzazione di questa icona architettonica, portando la sua esperienza nel settore immobiliare di lusso.<br><br><strong class="text-white">Architettura e design</strong><br>L\'edificio è stato progettato dal rinomato Renzo Piano Building Workshop e, in collaborazione con I Tulipani SRL, la visione di un edificio ispirato alla forma di una nave frammentata è diventata realtà.<br>• Simbolismo: L\'edificio rende omaggio al patrimonio marittimo di Monaco.<br>• Luce: La silhouette bianca brillante e la facciata in materiali moderni sfruttano al massimo il sole mediterraneo.<br>• Dettagli: Strutture del tetto simili ad antenne conferiscono all\'edificio di 17 piani l\'aspetto di una nave koji naviga verso l\'orizzonte.<br><br><strong class="text-white">Appartamenti e servizi</strong><br>• Spaziosità: Appartamenti con superfici impressionanti (fino a 680 m²).<br>• Interni/Esterni: Innovativi sistemi di pareti in vetro koji scompaiono completamente, annullando il confine tra interno e terrazze.<br>• Servizi: Centro fitness premium, piscina, area relax e concierge 24h.<br><br><strong class="text-white">Sostenibilità ecologica e innovazione</strong><br>• Pannelli solari per la produzione di energia.<br>• Pompe di calore avanzate koji utilizzano l\'acqua di mare per il riscaldamento e il raffreddamento.',
+                
+                'modal-gallery': 'ESPLORA GLI AMBIENTI', 'modal-plan': 'PLANIMETRIA DEL PROGETTO',
+                'room-interior': 'SPAZIO INTERNO', 'room-living': 'Soggiorno Principale', 'room-bed': 'Camera Padronale',
+                'room-kitchen': 'Cucina Moderna', 'room-bath': 'Bagno in Marmo', 'room-terrace': 'Terrazza Panoramica', 'room-pool': 'Piscina Esterna', 'room-lounge': 'Area Lounge', 'room-spa': 'Area Relax & Spa', 'room-gym': 'Area Fitness Privata',
+                'room-monaco-1': 'Soggiorno', 'room-monaco-2': 'Camera da Letto 1', 'room-monaco-3': 'Camera da Letto 2', 'room-monaco-4': 'Area Relax'
+            },
+            en: {
+                'nav-home': 'HOME', 'nav-projects': 'PROJECTS', 'nav-about': 'ABOUT US', 'nav-contact': 'CONTACT',
+                'hero-title': 'LUXURY RESIDENCES <br><span class="italic text-gold lowercase text-6xl md:text-8xl">worldwide</span>',
+                'hero-subtitle': 'EXCLUSIVITY AND SOPHISTICATION | TURNKEY CONSTRUCTION',
+                'hero-btn-1': 'DISCOVER', 'about-tag': 'ITALIAN EXCELLENCE', 'team-title': 'Our Management',
+                'team-ceo': 'CEO & FOUNDER', 'team-pm': 'PROJECT MANAGER', 'team-om': 'OPERATIONS MANAGER',
+                'ceo-bio': 'Visionary leader with over 20 years of experience in the international luxury construction sector. Dedicated to innovation and aesthetic perfection.',
+                'pm-bio': 'Expert in international developments and coordination of complex construction sites. Ensures every project is delivered to the highest standards.',
+                'om-bio': 'Expert in customer relations and operational efficiency. Takes care of every detail to make the "turnkey" experience impeccable.',
+                'projects-title': 'Our Masterpieces', 'filter-all': 'ALL', 'filter-malta': 'MALTA', 'filter-dubai': 'DUBAI', 'filter-france': 'FRANCE', 'filter-monaco': 'MONACO',
+                'view-details': 'DISCOVER PROJECT', 'contact-title': 'Contact Us', 'contact-hq': 'HEADQUARTERS',
+                'contact-city': 'Milan, Italy', 'contact-address': 'Viale Abruzzi 94, 20131 Milan',
+                'footer-desc': 'We transform real estate dreams into architectural realities. We are international leaders in the construction and development of turnkey luxury residences. Our mission is to combine timeless elegance, sustainable innovation, and the highest quality materials to create residential masterpieces worldwide.',
+                'partners-label': 'BANKING PARTNERS', 'footer-copyright': '© 2026 I Tulipani SRL. All rights reserved.',
+                'swipe-explore': 'Swipe to explore',
+                'badge-partner': 'STRATEGIC PARTNER',
+                'footer-menu': 'MENU', 'footer-designed': 'Designed by Lemmi',
+                
+                // Malta
+                'proj-malta-loc': 'SLIEMA, MALTA', 'proj-malta-title': 'Mediterranean Haven',
+                'proj-malta-desc': 'This stunning penthouse offers a perfect blend of modern luxury and airy design.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring minimalist finishes and floor-to-ceiling windows that maximize natural light, offering panoramic views of the Sliema skyline.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Bright, open spaces include a master suite with a marble bathroom and a living area ideal for relaxation and entertaining.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>A wraparound terrace perfect for enjoying the Mediterranean climate in absolute privacy.',
+                // Malta 2
+                'proj-malta2-loc': 'MELLIEĦA, MALTA', 'proj-malta2-title': 'Mellieħa Bay Retreat',
+                'proj-malta2-desc': 'A magnificent villa located in Mellieħa, designed to offer maximum comfort and breathtaking views of the sea and the bay.<br><br><strong class="text-white">Design and Elegance</strong><br>This exclusive residence features large windows that flood the spaces with natural light, creating a visual continuity between the refined interiors and the surrounding landscape. Premium materials and luxury finishes define every room.<br><br><strong class="text-white">Comfort and Spaces</strong><br>The villa offers spacious living areas perfect for entertaining, master bedrooms with en-suite bathrooms and walk-in closets, as well as a modern kitchen fully equipped with state-of-the-art appliances.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Outside, residents can enjoy a spacious panoramic terrace, ideal for al fresco dining, and a stunning private pool looking directly over the Mediterranean Sea.',
+                // Malta 3
+                'proj-malta3-loc': 'VALLETTA, MALTA', 'proj-malta3-title': 'Valletta Crown Villa',
+                'proj-malta3-desc': 'An extraordinary contemporary villa located in Valletta, where history meets modern luxury.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring avant-garde architecture with clean lines and open spaces that frame spectacular views. The interiors are embellished with noble materials and bespoke finishes.<br><br><strong class="text-white">Comfort and Spaces</strong><br>It offers a double-height living area, luxury master bedrooms with walk-in closets and marble bathrooms, plus a fully equipped designer kitchen.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Residents can enjoy a splendid private infinity pool and a large covered patio perfect for relaxing or entertaining guests year-round.',
+                // Malta 4
+                'proj-malta4-loc': 'SLIEMA COAST, MALTA', 'proj-malta4-title': 'Balluta Bay Mansion',
+                'proj-malta4-desc': 'Located on the coast near Sliema, this magnificent residence offers uninterrupted views of historic Valletta and the picturesque turquoise Balluta Bay.<br><br><strong class="text-white">Design and Elegance</strong><br>A masterpiece of contemporary design that maximizes natural light through massive glass windows, merging the interior spaces with the blue of the Mediterranean.<br><br><strong class="text-white">Comfort and Spaces</strong><br>It features ultra-modern living areas, a designer kitchen, spacious suites with marble bathrooms, and an exclusive private fitness area.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>The expansive cascading terraces are designed to enjoy breathtaking sunsets and the sea breeze, creating an oasis of absolute peace.',
+                // Malta 5
+                'proj-malta5-loc': 'ST. JULIAN\'S, MALTA', 'proj-malta5-title': 'St. Julian\'s Oasis',
+                'proj-malta5-desc': 'A magnificent residence in the beating heart of St. Julian\'s, offering an oasis of tranquility just steps from the vibrant coast.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring modern architecture with Mediterranean influences, large windows, and luxury finishes that create a warm and welcoming atmosphere.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Bright, open spaces include a gourmet kitchen, an elegant living room, and private suites designed for ultimate relaxation.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>A lush private garden with a swimming pool, ideal for enjoying warm Maltese evenings in total privacy.',
+                // Francuska
+                'proj-france-loc': "CÔTE D'AZUR, FRANCE", 'proj-france-title': 'Riviera Château',
+                'proj-france-desc': 'A majestic villa located on the exclusive French Riviera, combining classic French charm with contemporary comfort.<br><br><strong class="text-white">Design and Elegance</strong><br>Elegant architecture meets bespoke interiors, featuring high ceilings, oak floors, and fine marble details.<br><br><strong class="text-white">Comfort and Spaces</strong><br>The property boasts spacious reception rooms, luxurious master suites, and a gourmet kitchen equipped with top-of-the-line appliances.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Nestled in lush private gardens, the villa offers a spectacular infinity pool and terraces with uninterrupted sea views.',
+                // Francuska 2
+                'proj-france2-loc': 'SAINT-TROPEZ, FRANCE', 'proj-france2-title': 'Tropezienne Villa',
+                'proj-france2-desc': 'A global symbol of luxury, this Saint-Tropez villa captures the essence of the French Riviera with bold design and natural materials.',
+                // Francuska 3
+                'proj-france3-loc': 'PROVENCE, FRANCE', 'proj-france3-title': 'Provencal Serenity',
+                'proj-france3-desc': 'Nestled in the charm of Provence, this residence is a tribute to serenity and rural refinement with a modern twist.<br><br><strong class="text-white">Architecture</strong><br>Natural stone and wide openings towards lavender fields define this exclusive project.',
+                // Francuska 4
+                'proj-france4-loc': 'CAP D\'ANTIBES, FRANCE', 'proj-france4-title': 'Cap d\'Antibes Estate',
+                'proj-france4-desc': 'An ultra-modern retreat nestled on the exclusive cliffs of Cap d\'Antibes, where avant-garde design blends seamlessly with the seascape.<br><br><strong class="text-white">Architecture and Design</strong><br>Characterized by bold geometric lines, the villa uses glass, steel, and local stone to create a structure that dominates the promontory while offering total privacy.<br><br><strong class="text-white">Spaces and Comfort</strong><br>The spacious interiors boast a minimalist design, with a panoramic master suite, state-of-the-art open-plan kitchen, and a master bathroom designed as a true private spa.',
+                // Francuska 5
+                'proj-france5-loc': 'LA CALIFORNIE, CANNES', 'proj-france5-title': 'Villa Lumière',
+                'proj-france5-desc': 'A magnificent contemporary villa located on the hills of the renowned "La Californie" in Cannes.<br><br><strong class="text-white">Design and Style</strong><br>Featuring modern aesthetics with Mediterranean touches, large sliding glass doors, and a fluid design connecting bright interiors to panoramic exteriors.<br><br><strong class="text-white">Comfort and Spaces</strong><br>It offers open-plan living areas, a luxurious fully equipped kitchen, master suites with breathtaking views of the Bay of Cannes, and bathrooms clad in premium materials.',
+                
+                // Dubai
+                'proj-dubai-loc': 'PALM JUMEIRAH, DUBAI', 'proj-dubai-title': 'Emirates Crown',
+                'proj-dubai-desc': 'Futuristic luxury and bold design merge in this extraordinary residence located in the iconic Palm Jumeirah.<br><br><strong class="text-white">Design and Elegance</strong><br>An architectural masterpiece characterized by contemporary lines, gold finishes, and cutting-edge materials, designed for a cosmopolitan lifestyle.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Smart-home interiors, spacious living areas with 360-degree windows, and spectacular bedrooms that redefine the concept of urban luxury.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Suspended private pools and panoramic terraces offer breathtaking views of the Dubai skyline and the Arabian Gulf.',
+                // Dubai 2
+                'proj-dubai2-loc': 'DUBAI HILLS ESTATE, DUBAI', 'proj-dubai2-title': 'Desert Oasis Villa',
+                'proj-dubai2-desc': 'A magnificent villa nestled in the exclusive greenery of Dubai Hills, combining the serenity of nature with urban luxury.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring ultra-modern architecture with natural stone details and expansive windows offering uninterrupted views of the private golf course.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Interiors boast open-plan living areas, a state-of-the-art designer kitchen, lavish master suites, and luxury spa-inspired bathrooms.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Outside, a stunning private pool blends with the surrounding desert landscape, creating the perfect retreat for relaxation.',
+                // Dubai 3
+                'proj-dubai3-loc': 'JUMEIRAH BAY ISLAND, DUBAI', 'proj-dubai3-title': 'Jumeirah Bay Sanctuary',
+                'proj-dubai3-desc': 'A spectacular residence located on the exclusive Jumeirah Bay Island, designed to offer an unparalleled level of luxury and privacy.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring avant-garde architectural design with custom finishes, premium materials, and glass walls that maximize light and breathtaking views of the sea and the Dubai skyline.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Boasts lavish double-height living areas, master suites with panoramic views, and a professional kitchen equipped with top-of-the-line appliances.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>An incredible outdoor lounge area with an infinity pool looking directly over the crystal-clear waters, offering a high-end private resort experience.',
+                // Dubai 4
+                'proj-dubai4-loc': 'BLUEWATERS ISLAND, DUBAI', 'proj-dubai4-title': 'Bluewaters Oceanfront',
+                'proj-dubai4-desc': 'An architectural masterpiece located on the exclusive Bluewaters Island, with breathtaking views of the ocean and the Ain Dubai observation wheel.<br><br><strong class="text-white">Design and Elegance</strong><br>Featuring a fluid contemporary design, with large sliding glass doors that seamlessly merge interior spaces with the seascape.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Offers living spaces flooded with natural light, a custom chef\'s kitchen, bathrooms clad in Carrara marble, and master suites with panoramic views.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Expansive terraces overlooking the water, complete with shaded lounge areas and a private pool perfect for relaxing at sunset.',
+                // Dubai 5
+                'proj-dubai5-loc': 'EMIRATES HILLS, DUBAI', 'proj-dubai5-title': 'Emirates Hills Mansion',
+                'proj-dubai5-desc': 'Located in Dubai\'s most prestigious neighborhood, known as the "Beverly Hills" of the Middle East, this regal mansion offers the ultimate in luxury and privacy.<br><br><strong class="text-white">Design and Elegance</strong><br>A perfect mix of classic architecture and modern comfort, with opulent details like crystal chandeliers, fine marble floors, and solid wood finishes.<br><br><strong class="text-white">Comfort and Spaces</strong><br>Equipped with spacious reception halls, a professional kitchen, majestic master bedrooms with dedicated walk-in closets, and luxury spa-inspired bathrooms.<br><br><strong class="text-white">Exclusive Outdoors</strong><br>Nestled in lush private gardens, the property boasts a grand central pool and outdoor pavilions ideal for high-end entertaining.',
+                
+                // Monako
+                'proj-monaco-loc': 'MARETERRA, MONACO', 'proj-monaco-title': 'La Costa Properties',
+                'proj-monaco-desc': '<strong class="text-white text-lg font-serif">Le Renzo – An architectural masterpiece in the heart of Mareterra</strong><br><br>The Le Renzo project represents the pinnacle of luxury living in the new eco-district of Mareterra in Monaco. We are proud to highlight that I Tulipani SRL, as a strategic construction partner, directly participated in the realization of this architectural icon, bringing its expertise in luxury real estate.<br><br><strong class="text-white">Architecture and Design</strong><br>The building was designed by the world-renowned Renzo Piano Building Workshop, and in collaboration with I Tulipani SRL, the vision of a building inspired by a fragmented ship became reality.<br>• Symbolism: Pays homage to Monaco\'s maritime heritage.<br>• Light: Radiant white silhouette and modern materials maximize the Mediterranean sun.<br>• Details: Antenna-like roof structures give the 17-story building the appearance of a ship sailing towards the horizon.<br><br><strong class="text-white">Luxury Apartments & Amenities</strong><br>• Spaciousness: Apartments offer impressive areas (up to 680 m²).<br>• Indoor/Outdoor: Innovative disappearing glass walls erase the boundary between indoors and the terraces.<br>• Amenities: Premium fitness center, pool, relaxation area, and 24-hour concierge.<br><br><strong class="text-white">Sustainability and Innovation</strong><br>• Solar panels for energy production.<br>• Advanced seawater heat pumps for heating and cooling.',
+                
+                'modal-gallery': 'EXPLORE THE ROOMS', 'modal-plan': 'PROJECT FLOOR PLAN',
+                'room-interior': 'INTERIOR SPACE', 'room-living': 'Main Living Room', 'room-bed': 'Master Bedroom',
+                'room-kitchen': 'Modern Kitchen', 'room-bath': 'Marble Bathroom', 'room-terrace': 'Panoramic Terrace', 'room-pool': 'Outdoor Pool', 'room-lounge': 'Lounge Area', 'room-spa': 'Relaxation & Spa Area', 'room-gym': 'Private Fitness Area',
+                'room-monaco-1': 'Living Room', 'room-monaco-2': 'Bedroom 1', 'room-monaco-3': 'Bedroom 2', 'room-monaco-4': 'Relaxation Area'
+            },
+            fr: {
+                'nav-home': 'ACCUEIL', 'nav-projects': 'PROJETS', 'nav-about': 'À PROPOS', 'nav-contact': 'CONTACT',
+                'hero-title': 'RÉSIDENCES DE LUXE <br><span class="italic text-gold lowercase text-6xl md:text-8xl">dans le monde</span>',
+                'hero-subtitle': 'EXCLUSIVITÉ ET SOPHISTICATION | CONSTRUCTION CLÉ EN MAIN',
+                'hero-btn-1': 'DÉCOUVRIR', 'about-tag': 'EXCELLENCE ITALIENNE', 'team-title': 'Notre Direction',
+                'team-ceo': 'PDG & FONDATEUR', 'team-pm': 'CHEF DE PROJET', 'team-om': 'DIRECTEUR DES OPÉRATIONS',
+                'ceo-bio': 'Leader visionnaire avec plus de 20 ans d\'expérience dans le secteur de la construction de luxe internationale. Dévoué à l\'innovation et à la perfection esthétique.',
+                'pm-bio': 'Expert en développements internationaux et en coordination de chantiers complexes. Veille à ce que chaque projet soit livré aux normes les plus élevées.',
+                'om-bio': 'Experte en relations clients et en efficacité opérationnelle. Prend soin de chaque détail pour rendre l\'expérience "clé en main" impeccable.',
+                'projects-title': 'Nos Chefs-d\'œuvre', 'filter-all': 'TOUS', 'filter-malta': 'MALTE', 'filter-dubai': 'DUBAÏ', 'filter-france': 'FRANCE', 'filter-monaco': 'MONACO',
+                'view-details': 'DÉCOUVRIR LE PROJET', 'contact-title': 'Contactez-nous', 'contact-hq': 'SIÈGE SOCIAL',
+                'contact-city': 'Milan, Italie', 'contact-address': 'Viale Abruzzi 94, 20131 Milan',
+                'footer-desc': 'Nous transformons les rêves immobiliers en réalités architecturales. Nous sommes des leaders internationaux dans la construction et le développement de résidences de luxe clés en main. Notre mission est d\'allier l\'élégance intemporelle, l\'innovation durable et les matériaux de la plus haute qualité pour créer des chefs-d\'œuvre résidentiels dans le monde entier.',
+                'partners-label': 'PARTENAIRES BANCAIRES', 'footer-copyright': '© 2026 I Tulipani SRL. Tous droits réservés.',
+                'swipe-explore': 'Balayez pour explorer',
+                'badge-partner': 'PARTENAIRE STRATÉGIQUE',
+                'footer-menu': 'MENU', 'footer-designed': 'Designed by Lemmi',
+                
+                // Malta
+                'proj-malta-loc': 'SLIEMA, MALTE', 'proj-malta-title': 'Mediterranean Haven',
+                'proj-malta-desc': 'Ce magnifique penthouse offre un mélange parfait de luxe moderne et de design aéré.<br><br><strong class="text-white">Design et Élégance</strong><br>Caractérisé par des finitions minimalistes et des baies vitrées du sol au plafond qui maximisent la lumière naturelle, offrant des vues panoramiques sur la ligne d\'horizon de Sliema.<br><br><strong class="text-white">Confort et Espaces</strong><br>Des espaces ouverts et lumineux comprenant une suite parentale avec salle de bain en marbre et un salon idéal pour se détendre et se divertir.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Une terrasse panoramique parfaite pour profiter du climat méditerranéen en toute intimité.',
+                // Malta 2
+                'proj-malta2-loc': 'MELLIEĦA, MALTE', 'proj-malta2-title': 'Mellieħa Bay Retreat',
+                'proj-malta2-desc': 'Une magnifique villa située à Mellieħa, conçue pour offrir un confort maximal et une vue imprenable sur la mer et la baie.<br><br><strong class="text-white">Design et Élégance</strong><br>Cette résidence exclusive se caractérise par de grandes baies vitrées qui inondent les espaces de lumière naturelle, créant une continuité visuelle entre les intérieurs raffinés et le paysage environnant. Des matériaux nobles et des finitions de luxe définissent chaque pièce.<br><br><strong class="text-white">Confort et Espaces</strong><br>La villa offre de vastes espaces de vie parfaits pour recevoir, des chambres de maître avec salles de bains privatives et dressings, ainsi qu\'une cuisine moderne entièrement équipée avec des appareils de dernière génération.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>À l\'extérieur, les résidents peuvent profiter d\'une grande terrasse panoramique, idéale pour les repas en plein air, et d\'une superbe piscine privée donnant directement sur la mer Méditerranée.',
+                // Malta 3
+                'proj-malta3-loc': 'LA VALETTE, MALTE', 'proj-malta3-title': 'Valletta Crown Villa',
+                'proj-malta3-desc': 'Une extraordinaire villa contemporaine située à La Valette, où l\'histoire rencontre le luxe moderne.<br><br><strong class="text-white">Design et Élégance</strong><br>Dotée d\'une architecture avant-gardiste avec des lignes épurées et des espaces ouverts qui encadrent des vues spectaculaires. Les intérieurs sont agrémentés de matériaux nobles et de finitions sur mesure.<br><br><strong class="text-white">Confort et Espaces</strong><br>Elle offre un espace de vie à double hauteur, des chambres de maître luxueuses avec dressings et salles de bains en marbre, ainsi qu\'une cuisine design entièrement équipée.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Les résidents peuvent profiter d\'une splendide piscine à débordement privée et d\'un grand patio couvert parfait pour se détendre ou recevoir des invités tout au long de l\'année.',
+                // Malta 4
+                'proj-malta4-loc': 'CÔTE DE SLIEMA, MALTE', 'proj-malta4-title': 'Balluta Bay Mansion',
+                'proj-malta4-desc': 'Située sur la côte près de Sliema, cette magnifique résidence offre une vue imprenable sur la Valette historique et la pittoresque baie turquoise de Balluta.<br><br><strong class="text-white">Design et Élégance</strong><br>Un chef-d\'œuvre de design contemporain qui maximise la lumière naturelle grâce d\'immenses baies vitrées, fusionnant les espaces intérieurs avec le bleu de la Méditerranée.<br><br><strong class="text-white">Confort et Espaces</strong><br>Elle comprend des espaces de vie ultra-modernes, une cuisine design, des suites spacieuses avec salles de bains en marbre et un espace de remise en forme privé exclusif.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Les vastes terrasses en cascade sont conçues pour profiter des couchers de soleil à couper le souffle et de la brise marine, créant une oasis de paix absolue.',
+                // Malta 5
+                'proj-malta5-loc': 'ST. JULIAN\'S, MALTE', 'proj-malta5-title': 'St. Julian\'s Oasis',
+                'proj-malta5-desc': 'Une magnifique résidence au cœur battant de St. Julian\'s, offrant une oasis de tranquillité à quelques pas de la côte animée.<br><br><strong class="text-white">Design et Élégance</strong><br>Dotée d\'une architecture moderne aux influences méditerranéennes, de grandes baies vitrées et de finitions de luxe qui créent une atmosphère chaleureuse et accueillante.<br><br><strong class="text-white">Confort et Espaces</strong><br>Des espaces ouverts et lumineux comprenant une cuisine gastronomique, un salon élégant et des suites privées conçues pour une détente absolue.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Un jardin privé luxuriant avec piscine, idéal pour profiter des chaudes soirées maltaises en toute intimité.',
+                // Francuska
+                'proj-france-loc': "CÔTE D'AZUR, FRANCE", 'proj-france-title': 'Riviera Château',
+                'proj-france-desc': 'Une majestueuse villa située sur l\'exclusive Côte d\'Azur, alliant le charme classique français au confort contemporain.<br><br><strong class="text-white">Design et Élégance</strong><br>L\'architettura élégante rencontre des intérieurs sur mesure, avec de hauts plafonds, des parquets en chêne et des détails en marbre fin.<br><br><strong class="text-white">Confort et Espaces</strong><br>La propriété dispose de spacieuses salles de réception, de suites luxueuses et d\'une cuisine gastronomique équipée des meilleurs appareils.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Nichée dans des jardins privés luxuriants, la villa offre une spectaculaire piscine à débordement et des terrasses avec vue imprenable sur la mer.',
+                // Francuska 2
+                'proj-france2-loc': 'SAINT-TROPEZ, FRANCE', 'proj-france2-title': 'Villa Tropézienne',
+                'proj-france2-desc': 'Symbole mondial du luxe, cette villa de Saint-Tropez capture l\'essence de la Côte d\'Azur avec un design audacieux.',
+                // Francuska 3
+                'proj-france3-loc': 'PROVENCE, FRANCE', 'proj-france3-title': 'Provencal Serenity',
+                'proj-france3-desc': 'Nichée au charme de la Provence, cette résidence est un hommage à la sérénité et au raffinement rural moderne.',
+                // Francuska 4
+                'proj-france4-loc': 'CAP D\'ANTIBES, FRANCE', 'proj-france4-title': 'Domaine de Cap d\'Antibes',
+                'proj-france4-desc': 'Une retraite ultra-moderne nichée sur les falaises exclusives du Cap d\'Antibes, où le design avant-gardiste se marie harmonieusement avec le paysage marin.<br><br><strong class="text-white">Architecture et Design</strong><br>Caractérisée par des lignes géométriques audacieuses, la villa utilise le verre, l\'acier et la pierre locale pour créer une structure qui domine le promontoire tout en offrant une intimité totale.<br><br><strong class="text-white">Espaces et Confort</strong><br>Les intérieurs spacieux affichent un design minimaliste, avec une suite parentale panoramique, une cuisine ouverte de dernière génération et une salle de bain principale conçue comme un véritable spa privé.',
+                // Francuska 5
+                'proj-france5-loc': 'LA CALIFORNIE, CANNES', 'proj-france5-title': 'Villa Lumière',
+                'proj-france5-desc': 'Une magnifique villa contemporaine située sur les collines de la célèbre "Californie" à Cannes.<br><br><strong class="text-white">Design et Style</strong><br>Dotée d\'une esthétique moderne avec des touches méditerranéennes, de grandes baies vitrées coulissantes et d\'un design fluide reliant des intérieurs lumineux à des extérieurs panoramiques.<br><br><strong class="text-white">Confort et Espaces</strong><br>Elle offre des espaces de vie décloisonnés, une cuisine luxueuse entièrement équipée, des suites parentales avec une vue imprenable sur la baie de Cannes et des salles de bains revêtues de matériaux nobles.',
+                
+                // Dubai
+                'proj-dubai-loc': 'PALM JUMEIRAH, DUBAÏ', 'proj-dubai-title': 'Emirates Crown',
+                'proj-dubai-desc': 'Le luxe futuriste et le design audacieux se fondent dans cette résidence extraordinaire située dans l\'emblématique Palm Jumeirah.<br><br><strong class="text-white">Design et Élégance</strong><br>Un chef-d\'œuvre architectural caractérisé par des lignes contemporaines, des finitions dorées et des matériaux de pointe, conçu pour un style de vie cosmopolite.<br><br><strong class="text-white">Confort et Espaces</strong><br>Intérieurs domotisés, vastes espaces de vie avec fenêtres à 360 degrés et chambres spectaculaires qui redéfinissent le luxe urbain.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Piscines privées suspendues et terrasses panoramiques offrant des vues imprenables sur les toits de Dubaï et le golfe Persique.',
+                // Dubai 2
+                'proj-dubai2-loc': 'DUBAI HILLS ESTATE, DUBAÏ', 'proj-dubai2-title': 'Desert Oasis Villa',
+                'proj-dubai2-desc': 'Une magnifique villa nichée dans la verdure exclusive de Dubai Hills, alliant la sérénité de la nature au luxe urbain.<br><br><strong class="text-white">Design et Élégance</strong><br>Dotée d\'une architecture ultra-moderne avec des détails en pierre naturelle et de grandes baies vitrées offrant une vue imprenable sur le parcours de golf privé.<br><br><strong class="text-white">Confort et Espaces</strong><br>Les intérieurs présentent des espaces de vie décloisonnés, une cuisine design à la pointe de la technologie, de somptueuses suites parentales et des salles de bains inspirées des spas de luxe.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>À l\'extérieur, une superbe piscine privée se fond dans le paysage désertique environnant, créant le refuge idéal pour se détendre.',
+                // Dubai 3
+                'proj-dubai3-loc': 'JUMEIRAH BAY ISLAND, DUBAÏ', 'proj-dubai3-title': 'Jumeirah Bay Sanctuary',
+                'proj-dubai3-desc': 'Une spectaculaire résidence située sur l\'exclusive Jumeirah Bay Island, conçue pour offrir un niveau de luxe et d\'intimité inégalé.<br><br><strong class="text-white">Design et Élégance</strong><br>Dotée d\'un design architectural avant-gardiste avec des finitions personnalisées, des matériaux de qualité supérieure et des murs en verre qui maximisent la lumière et les vues imprenables sur la mer et les toits de Dubaï.<br><br><strong class="text-white">Confort et Espaces</strong><br>Comprend de somptueux espaces de vie à double hauteur, des suites parentales avec vue panoramique et une cuisine professionnelle équipée d\'appareils haut de gamme.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Un incroyable espace lounge extérieur avec une piscine à débordement donnant directement sur les eaux cristallines, offrant une expérience de complexe privé de très haut niveau.',
+                // Dubai 4
+                'proj-dubai4-loc': 'BLUEWATERS ISLAND, DUBAÏ', 'proj-dubai4-title': 'Bluewaters Oceanfront',
+                'proj-dubai4-desc': 'Un chef-d\'œuvre architectural situé sur l\'exclusive Bluewaters Island, avec une vue imprenable sur l\'océan et la grande roue Ain Dubai.<br><br><strong class="text-white">Design et Élégance</strong><br>Caractérisée par un design contemporain fluide, avec de grandes baies vitrées coulissantes qui fusionnent harmonieusement les espaces intérieurs avec le paysage marin.<br><br><strong class="text-white">Confort et Espaces</strong><br>Offre des espaces de vie inondés de lumière naturelle, une cuisine de chef sur mesure, des salles de bains recouvertes de marbre de Carrare et des suites parentales avec vue panoramique.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>De vastes terrasses surplombant l\'eau, complétées par des espaces lounge ombragés et une piscine privée parfaite pour se détendre au coucher du soleil.',
+                // Dubai 5
+                'proj-dubai5-loc': 'EMIRATES HILLS, DUBAÏ', 'proj-dubai5-title': 'Emirates Hills Mansion',
+                'proj-dubai5-desc': 'Située dans le quartier le plus prestigieux de Dubaï, connu comme le "Beverly Hills" du Moyen-Orient, cette demeure majestueuse offre le summum du luxe et de l\'intimité.<br><br><strong class="text-white">Design et Élégance</strong><br>Un mélange parfait d\'architecture classique et de confort moderne, avec des détails opulents comme des lustres en cristal, des sols en marbre fin et des finitions en bois massif.<br><br><strong class="text-white">Confort et Espaces</strong><br>Équipée de vastes salles de réception, d\'une cuisine professionnelle, de majestueuses chambres de maître avec dressings dédiés et de salles de bains inspirées des spas de luxe.<br><br><strong class="text-white">Extérieurs Exclusifs</strong><br>Nichée dans des jardins privés luxuriants, la propriété dispose d\'une grande piscine centrale et de pavillons extérieurs idéaux pour des réceptions haut de gamme.',
+                
+                // Monako
+                'proj-monaco-loc': 'MARETERRA, MONACO', 'proj-monaco-title': 'La Costa Properties',
+                'proj-monaco-desc': '<strong class="text-white text-lg font-serif">Le Renzo – Un chef-d\'œuvre architectural au cœur de Mareterra</strong><br><br>Le projet Le Renzo représente le summum de la vie de luxe dans le nouvel éco-quartier de Mareterra à Monaco. Nous sommes fiers de souligner qu\'I Tulipani SRL, en tant que partenaire de construction stratégique, a participé directement à la réalisation de cette icône architecturale.<br><br><strong class="text-white">Architecture et Design</strong><br>Le bâtiment a été conçu par le célèbre Renzo Piano Building Workshop, et en collaboration with I Tulipani SRL, la vision d\'un bâtiment inspiré d\'un navire fragmenté est devenue réalité.<br>• Symbolisme : Rend hommage à l\'héritage maritime de Monaco.<br>• Lumière : Silhouette blanche éclatante et façade en matériaux modernes.<br>• Détails : Des structures de toit en forme d\'antennes donnent au bâtiment de 17 étages l\'apparence d\'un navire.<br><br><strong class="text-white">Appartements de luxe et Commodités</strong><br>• Espaces : Les appartements offrent des surfaces impressionnantes (jusqu\'à 680 m²).<br>• Intérieur/Extérieur : Murs en verre innovants qui disparaissent complètement.<br>• Commodités : Centre de fitness premium, piscine, espace détente et conciergerie 24h/24.<br><br><strong class="text-white">Durabilité et Innovation</strong><br>• Panneaux solaires pour la production d\'énergie.<br>• Pompes à chaleur avancées utilisant l\'eau de mer pour le chauffage et la climatisation.',
+                
+                'modal-gallery': 'EXPLOREZ LES PIÈCES', 'modal-plan': 'PLAN DU PROJET',
+                'room-interior': 'ESPACE INTÉRIEUR', 'room-living': 'Salon Principal', 'room-bed': 'Chambre Principale',
+                'room-kitchen': 'Cuisine Moderne', 'room-bath': 'Salle de Bain en Marbre', 'room-terrace': 'Terrasse Panoramica', 'room-pool': 'Piscine Extérieure', 'room-lounge': 'Espace Lounge', 'room-spa': 'Espace Détente & Spa', 'room-gym': 'Espace Fitness Privé',
+                'room-monaco-1': 'Salon', 'room-monaco-2': 'Chambre 1', 'room-monaco-3': 'Chambre 2', 'room-monaco-4': 'Espace Détente'
+            }
+        };
+
+        const projectsData = {
+            malta1: {
+                isPartner: false,
+                titleKey: 'proj-malta-title', locKey: 'proj-malta-loc', descKey: 'proj-malta-desc',
+                heroImg: 'https://i.postimg.cc/3RC791tq/malta-kuca.png', sketchImg: 'https://i.postimg.cc/kgMXB0Xf/plan-kuce-malta.png',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/PrrFTgvm/main-living-room-druga-strana.png" },
+                    { nameKey: "room-living", url: "https://i.postimg.cc/MKKrqCfc/main-living-room.png" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/zXXP8sHC/master-bedroom-malta.png" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/rFFYMBRC/modern-kitchen-malta.png" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/7YYQwFJ1/modern-bathroom.png" }
+                ]
+            },
+            malta2: {
+                isPartner: false,
+                titleKey: 'proj-malta2-title', locKey: 'proj-malta2-loc', descKey: 'proj-malta2-desc',
+                heroImg: 'https://i.postimg.cc/JzGpfGxK/malta-kuca-2.jpg', sketchImg: 'https://i.postimg.cc/kgJ2Gbzk/skica.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/d359XYyD/dnevna-sobaa.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/L8YVyG4y/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/DZgQJT55/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/7Yb16jzq/kupatilo.jpg" }
+                ]
+            },
+            malta3: {
+                isPartner: false,
+                titleKey: 'proj-malta3-title', locKey: 'proj-malta3-loc', descKey: 'proj-malta3-desc',
+                heroImg: 'https://i.postimg.cc/nrZtcvr1/treca-kuca-malta.jpg', sketchImg: 'https://i.postimg.cc/1XRYjMfh/plan-kuce.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/52jW094r/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/ZR81gCHR/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/brL4yWKS/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/9QDs2x10/kupatilo.jpg" }
+                ]
+            },
+            malta4: {
+                isPartner: false,
+                titleKey: 'proj-malta4-title', locKey: 'proj-malta4-loc', descKey: 'proj-malta4-desc',
+                heroImg: 'https://i.postimg.cc/3wYGQqFQ/cetvrta-kuca.jpg', sketchImg: 'https://i.postimg.cc/pT7yrc80/skica-kuce.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/hjG7f7Ym/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/BQFPL3hJ/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/FHgfpZ5n/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/GpX4wmpY/kupatilo.jpg" },
+                    { nameKey: "room-gym", url: "https://i.postimg.cc/W1j668ft/teretana.jpg" }
+                ]
+            },
+            malta5: {
+                isPartner: false,
+                titleKey: 'proj-malta5-title', locKey: 'proj-malta5-loc', descKey: 'proj-malta5-desc',
+                heroImg: 'https://i.postimg.cc/k51SyCZr/kuca.jpg', sketchImg: 'https://i.postimg.cc/pr2pN13S/plan.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/d34DJjK4/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/tJXY0m8M/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/0j8bgHh3/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/HnpVGPFZ/kupatilo.jpg" }
+                ]
+            },
+            france1: {
+                isPartner: false,
+                titleKey: 'proj-france-title', locKey: 'proj-france-loc', descKey: 'proj-france-desc',
+                heroImg: 'https://i.postimg.cc/Pq4wXRwX/francuska-kuca.png', sketchImg: 'https://i.postimg.cc/sgCftrfY/plan-kuce-francuska.png',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/zfjgzcgK/main-living-room-francuska.png" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/xdRzf4z9/master-bedroom-francuska.png" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/vmMndsDK/francuska-kuca-kuhinja.png" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/9fp7mn7C/kupatilo-francuska.png" },
+                    { nameKey: "room-pool", url: "https://i.postimg.cc/q7L3J53k/bazen.png" }
+                ]
+            },
+            france2: {
+                isPartner: false,
+                titleKey: 'proj-france2-title', locKey: 'proj-france2-loc', descKey: 'proj-france2-desc',
+                heroImg: 'https://i.postimg.cc/tCPn1wHv/kuca-francuska-2.jpg',
+                sketchImg: 'https://i.postimg.cc/bNbSGWjH/nacrt.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/156Vg2ZY/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/tCPn1wH5/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/gkRLwQPy/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/vH9x1kdr/kupatilo.jpg" }
+                ]
+            },
+            france3: {
+                isPartner: false,
+                titleKey: 'proj-france3-title', locKey: 'proj-france3-loc', descKey: 'proj-france3-desc',
+                heroImg: 'https://i.postimg.cc/W3Fg54Qs/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/fLtm8b6W/projekat.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/DZJLxzth/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/qRhy179T/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/Y9GYdSJw/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/632nMQDx/kupatilo.jpg" }
+                ]
+            },
+            france4: {
+                isPartner: false,
+                titleKey: 'proj-france4-title', locKey: 'proj-france4-loc', descKey: 'proj-france4-desc',
+                heroImg: 'https://i.postimg.cc/3NgTCg1h/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/C5jgHj7Y/projekat.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/L5dS1ytX/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/brXPt6xq/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/sxFzhnYV/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/C5y0qvGx/kupatilo.jpg" }
+                ]
+            },
+            france5: {
+                isPartner: false,
+                titleKey: 'proj-france5-title', locKey: 'proj-france5-loc', descKey: 'proj-france5-desc',
+                heroImg: 'https://i.postimg.cc/j2v8b2S0/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/NFbNcFjc/projekat.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/J0KTL04F/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/5ypPVyNG/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/QCS63Cxy/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/brL6hrNW/kupatilo.jpg" }
+                ]
+            },
+            dubai1: {
+                isPartner: false,
+                titleKey: 'proj-dubai-title', locKey: 'proj-dubai-loc', descKey: 'proj-dubai-desc',
+                heroImg: 'https://i.postimg.cc/Jn0JwpFP/dubai-kuca.png',
+                sketchImg: 'https://i.postimg.cc/5tYV0KtF/plan-kuce-dubai.png',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/NGRcRmbx/living-room-dubai.png" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/bNTfBP7h/dubai-spavaca-soba.png" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/kGd9LN9h/kuhinja-dubai-kuca.png" },
+                    { nameKey: "room-terrace", url: "https://i.postimg.cc/0jqxhGPM/panorama-pogled-dubai.png" }
+                ]
+            },
+            dubai2: {
+                isPartner: false,
+                titleKey: 'proj-dubai2-title', locKey: 'proj-dubai2-loc', descKey: 'proj-dubai2-desc',
+                heroImg: 'https://i.postimg.cc/j2zmfM5r/Dubai-kuca-2.jpg',
+                sketchImg: 'https://i.postimg.cc/Xqwm5sv2/projekat.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/L5zwPxXF/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/Xqwm5svh/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/rsS34fpP/kujna.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/qq8SK17F/kupatilo.jpg" }
+                ]
+            },
+            dubai3: {
+                isPartner: false,
+                titleKey: 'proj-dubai3-title', locKey: 'proj-dubai3-loc', descKey: 'proj-dubai3-desc',
+                heroImg: 'https://i.postimg.cc/cHcf8YS2/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/B6C21D0y/projekat.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/63hCGRXm/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/XJg9yFbP/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/mDS7FM4x/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/FRx0Jcv5/kupatilo.jpg" }
+                ]
+            },
+            dubai4: {
+                isPartner: false,
+                titleKey: 'proj-dubai4-title', locKey: 'proj-dubai4-loc', descKey: 'proj-dubai4-desc',
+                heroImg: 'https://i.postimg.cc/jjMsw-d1C/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/7LKxGYRT/plan.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/LsxHY6W6/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/9fmmQqL7/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/xdff1b6J/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/MG66pj9j/kupatilo.jpg" }
+                ]
+            },
+            dubai5: {
+                isPartner: false,
+                titleKey: 'proj-dubai5-title', locKey: 'proj-dubai5-loc', descKey: 'proj-dubai5-desc',
+                heroImg: 'https://i.postimg.cc/SRTTCHh7/kuca.jpg',
+                sketchImg: 'https://i.postimg.cc/D0ypWntc/plan.jpg',
+                roomsImages: [
+                    { nameKey: "room-living", url: "https://i.postimg.cc/WpHwmGrs/dnevna-soba.jpg" },
+                    { nameKey: "room-bed", url: "https://i.postimg.cc/mk2pcB0V/spavaca-soba.jpg" },
+                    { nameKey: "room-kitchen", url: "https://i.postimg.cc/j2d3WtGc/kuhinja.jpg" },
+                    { nameKey: "room-bath", url: "https://i.postimg.cc/vTqqfCsn/kupatilo.jpg" }
+                ]
+            },
+            monaco1: {
+                isPartner: true, 
+                titleKey: 'proj-monaco-title', locKey: 'proj-monaco-loc', descKey: 'proj-monaco-desc',
+                heroImg: 'https://i.postimg.cc/CMSw-HgLg/Mareterra-Monaco-Real-Estate-Facade-scaled.jpg',
+                sketchImg: '', 
+                roomsImages: [
+                    { nameKey: "room-monaco-1", url: "https://i.postimg.cc/CK9zL6jS/treca-soba-monako.jpg" },
+                    { nameKey: "room-monaco-2", url: "https://i.postimg.cc/7PfmRCL7/soba-monako.jpg" },
+                    { nameKey: "room-monaco-3", url: "https://i.postimg.cc/sDWKVt71/cetvrta-soba-monako.jpg" },
+                    { nameKey: "room-monaco-4", url: "https://i.postimg.cc/7hkhSGsj/nesto-monako.jpg" }
+                ]
+            }
+        };
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('opacity-0');
+                setTimeout(() => { preloader.style.display = 'none'; handleScrollReveal(); }, 1000);
+            }, 1800);
+        });
+
+        // --- SMART NAVBAR SCROLL LOGIC ---
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < 50) {
+                // Na samom vrhu (Transparentno, bijeli tekst)
+                navbar.classList.remove('-translate-y-full', 'opacity-0', 'bg-white/95', 'shadow-sm', 'text-black', 'py-4');
+                navbar.classList.add('bg-transparent', 'text-white', 'py-6');
+                navLogo.classList.add('brightness-0', 'invert');
+            } else {
+                // Skrolano ispod vrha
+                if (window.scrollY > lastScrollY) {
+                    // Skrolanje DOLE -> Sakrij Navigaciju
+                    navbar.classList.add('-translate-y-full', 'opacity-0');
+                } else {
+                    // Skrolanje GORE -> Prikazi bijelu navigaciju (crni tekst)
+                    navbar.classList.remove('-translate-y-full', 'opacity-0', 'bg-transparent', 'text-white', 'py-6');
+                    navbar.classList.add('bg-white/95', 'shadow-sm', 'text-black', 'py-4');
+                    navLogo.classList.remove('brightness-0', 'invert');
+                }
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        let currentLang = 'it';
+        let currentProject = null;
+        let isGlobalDraggingProj = false;
+
+        function changeLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            ['it', 'en', 'fr'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if(btn) {
+                    btn.classList.toggle('text-gold', l === lang);
+                    btn.classList.toggle('text-gray-400', l !== lang);
+                }
+            });
+
+            const elements = document.querySelectorAll('.lang-fade');
+            elements.forEach(el => el.classList.add('hidden-text'));
+            
+            setTimeout(() => {
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (key && i18n[lang][key] !== undefined) {
+                        el.innerHTML = i18n[lang][key];
+                    }
+                    el.classList.remove('hidden-text');
+                });
+                if (!document.getElementById('projectModal').classList.contains('hidden')) updateModalText();
+            }, 400);
+        }
+
+        function openLightbox(src) {
+            if (isDraggingSlider) return;
+            const lightbox = document.getElementById('lightbox');
+            const lbImage = document.getElementById('lightboxImage');
+            lbImage.src = src;
+            lightbox.classList.add('active');
+            lbImage.classList.replace('scale-95', 'scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lbImage = document.getElementById('lightboxImage');
+            lightbox.classList.remove('active');
+            lbImage.classList.replace('scale-100', 'scale-95');
+            document.body.style.overflow = document.getElementById('projectModal').classList.contains('hidden') ? 'auto' : 'hidden';
+        }
+
+        function openModalSafe(projectId) {
+            if (isGlobalDraggingProj) return; 
+            openModal(projectId);
+        }
+
+        function openModal(projectId) {
+            currentProject = projectsData[projectId];
+            const modal = document.getElementById('projectModal');
+            document.getElementById('modalHero').src = currentProject.heroImg;
+            
+            const partnerBadge = document.getElementById('modalPartnerBadge');
+            if (currentProject.isPartner) {
+                partnerBadge.classList.remove('hidden');
+                partnerBadge.classList.add('flex');
+            } else {
+                partnerBadge.classList.add('hidden');
+                partnerBadge.classList.remove('flex');
+            }
+
+            const titleEl = document.getElementById('modalTitle');
+            titleEl.setAttribute('data-i18n', currentProject.titleKey);
+            
+            const locEl = document.getElementById('modalNavLoc');
+            locEl.setAttribute('data-i18n', currentProject.locKey);
+            
+            const descEl = document.getElementById('modalDesc');
+            descEl.setAttribute('data-i18n', currentProject.descKey);
+            
+            const sketchElement = document.getElementById('modalSketch');
+            if (currentProject.sketchImg) {
+                sketchElement.src = currentProject.sketchImg;
+                sketchElement.parentElement.style.display = 'block';
+            } else {
+                sketchElement.parentElement.style.display = 'none';
+            }
+
+            const slider = document.getElementById('modalRoomsSlider');
+            slider.innerHTML = currentProject.roomsImages.map(room => `
+                <div class="snap-center shrink-0 w-[85vw] md:w-[500px] relative group overflow-hidden rounded-sm shadow-2xl border border-white/5 select-none">
+                    <img src="${room.url}" onclick="openLightbox(this.src)" class="w-full h-[350px] md:h-[400px] object-cover transition-transform duration-1000 group-hover:scale-110 cursor-zoom-in select-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/90 via-black/20 to-transparent pointer-events-none transition-colors duration-500 group-hover:from-black/90"></div>
+                    <div class="absolute bottom-8 left-8 text-white pointer-events-none">
+                        <span class="text-gold text-[10px] uppercase tracking-[0.4em] mb-3 block font-bold lang-fade" data-i18n="room-interior">SPAZIO INTERNO</span>
+                        <h5 class="font-serif text-2xl md:text-3xl lang-fade group-hover:text-gold transition-colors" data-i18n="${room.nameKey}">${i18n[currentLang][room.nameKey] ? i18n[currentLang][room.nameKey] : ''}</h5>
+                    </div>
+                </div>`).join('');
+            
+            updateModalText();
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalText() {
+            if(!currentProject) return;
+            const dict = i18n[currentLang];
+            
+            const safeText = (key) => (dict[key] !== undefined ? dict[key] : '');
+
+            document.getElementById('modalTitle').innerHTML = safeText(currentProject.titleKey);
+            document.getElementById('modalDesc').innerHTML = safeText(currentProject.descKey);
+            document.getElementById('modalNavLoc').innerHTML = safeText(currentProject.locKey);
+            
+            document.getElementById('modalRoomsSlider').querySelectorAll('.lang-fade').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key) el.innerHTML = safeText(key);
+            });
+
+            if(currentProject.isPartner) {
+                const badgeText = document.querySelector('#modalPartnerBadge span');
+                if (badgeText) badgeText.innerHTML = safeText('badge-partner');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); document.body.style.overflow = 'auto'; }, 700);
+        }
+
+        function selectFilter(category, btnElement) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('text-gold');
+                btn.classList.add('text-gray-400', 'hover:text-black');
+                const line = btn.querySelector('.tab-line');
+                if(line) {
+                    line.classList.remove('scale-x-100');
+                    line.classList.add('scale-x-0', 'group-hover:scale-x-50');
+                }
+            });
+
+            if (btnElement) {
+                btnElement.classList.remove('text-gray-400', 'hover:text-black');
+                btnElement.classList.add('text-gold');
+                const line = btnElement.querySelector('.tab-line');
+                if(line) {
+                    line.classList.remove('scale-x-0', 'group-hover:scale-x-50');
+                    line.classList.add('scale-x-100');
+                }
+            }
+
+            filterProjects(category);
+        }
+
+        function filterProjects(category) {
+            const slider = document.getElementById('project-slider');
+            document.querySelectorAll('#project-slider .project-card').forEach(card => {
+                const match = category === 'all' || card.dataset.category === category;
+                if (!match) {
+                    card.style.display = 'none';
+                } else {
+                    card.style.display = 'block';
+                }
+            });
+            slider.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+
+        function handleScrollReveal() {
+            document.querySelectorAll('.fade-in-section').forEach(sec => {
+                if(sec.getBoundingClientRect().top <= window.innerHeight * 0.85) sec.classList.add('is-visible');
+            });
+        }
+        window.addEventListener('scroll', handleScrollReveal);
+        
+        const sliderRooms = document.getElementById('modalRoomsSlider');
+        let isDown = false; let startX; let scrollLeft; let isDraggingSlider = false;
+        sliderRooms.addEventListener('mousedown', (e) => { isDown = true; isDraggingSlider = false; sliderRooms.classList.add('cursor-grabbing'); startX = e.pageX - sliderRooms.offsetLeft; scrollLeft = sliderRooms.scrollLeft; });
+        sliderRooms.addEventListener('mouseleave', () => { isDown = false; sliderRooms.classList.remove('cursor-grabbing'); });
+        sliderRooms.addEventListener('mouseup', () => { isDown = false; sliderRooms.classList.remove('cursor-grabbing'); setTimeout(() => isDraggingSlider = false, 50); });
+        sliderRooms.addEventListener('mousemove', (e) => { if (!isDown) return; const walk = (e.pageX - sliderRooms.offsetLeft - startX) * 2; if (Math.abs(walk) > 5) { isDraggingSlider = true; e.preventDefault(); sliderRooms.scrollLeft = scrollLeft - walk; } });
+
+        const projectSlider = document.getElementById('project-slider');
+        let isDownProj = false; let startXProj; let scrollLeftProj;
+
+        projectSlider.addEventListener('mousedown', (e) => {
+            isDownProj = true; isGlobalDraggingProj = false;
+            projectSlider.classList.add('cursor-grabbing');
+            startXProj = e.pageX - projectSlider.offsetLeft;
+            scrollLeftProj = projectSlider.scrollLeft;
+        });
+        projectSlider.addEventListener('mouseleave', () => { 
+            isDownProj = false; projectSlider.classList.remove('cursor-grabbing'); 
+        });
+        projectSlider.addEventListener('mouseup', () => { 
+            isDownProj = false; projectSlider.classList.remove('cursor-grabbing'); 
+            setTimeout(() => isGlobalDraggingProj = false, 50); 
+        });
+        projectSlider.addEventListener('mousemove', (e) => {
+            if (!isDownProj) return;
+            const walk = (e.pageX - projectSlider.offsetLeft - startXProj) * 2;
+            if (Math.abs(walk) > 5) {
+                isGlobalDraggingProj = true;
+                e.preventDefault();
+                projectSlider.scrollLeft = scrollLeftProj - walk;
+            }
+        });
+
+        function scrollProjects(direction) {
+            const cardWidth = window.innerWidth < 768 ? window.innerWidth * 0.85 : 480; 
+            projectSlider.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+        }
+
+        // Dodata funkcija za navigaciju unutar detalja soba na modalnom prikazu (strelicama)
+        function scrollModalRooms(direction) {
+            const slider = document.getElementById('modalRoomsSlider');
+            const cardWidth = window.innerWidth < 768 ? window.innerWidth * 0.85 : 500;
+            slider.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            changeLang('it');
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
